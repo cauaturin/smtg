@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Poppy - Seu melhor amigo quando o assunto é autocuidado. Produtos frescos e naturais.">
+  <title>Poppy — Fresh on Autopilot</title>
+  <script async src="https://imgbb.com/upload.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://use.typekit.net/xrj1iec.css">
+  <style>
+    /* ==============================================================
+       RESET & TOKENS
+       ============================================================== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    :root {
+      --poppy-pink:        #FFA4E3;
+      --poppy-pink-dark:   #FFA4E3;
+      --poppy-pink-light:  #FFB6D9;
+      --poppy-pink-bg:     #FF8CC8;
+      --poppy-green:       #3BD4AE;
+      --poppy-green-dark:  #1A1A2E;
+      --poppy-mint:        #A8E6CF;
+      --poppy-sky:         #87CEEB;
+      --poppy-sky-light:   #B8E4F7;
+      --poppy-white:       #FFFFFF;
+      --poppy-black:       #1A1A1A;
+      --poppy-dark-bg:     #2D1B3D;
+      --poppy-footer-bg:   #1E1230;
+      --font-main: 'Kanit', sans-serif;
+      --space-xs:   0.25rem;
+      --space-sm:   0.5rem;
+      --space-md:   1rem;
+      --space-lg:   1.5rem;
+      --space-xl:   2rem;
+      --space-2xl:  3rem;
+      --space-3xl:  4rem;
+      --space-4xl:  6rem;
+      --max-width: 1440px;
+      --transition-fast: 150ms ease;
+      --transition-normal: 250ms ease;
+    }
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    body {
+      font-family: var(--font-main);
+      color: var(--poppy-black);
+      background: var(--poppy-white);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: opacity var(--transition-fast);
+    }
+    a:hover { opacity: 0.8; }
+    button {
+      font-family: var(--font-main);
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: all var(--transition-fast);
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    ul { list-style: none; }
+
+    /* ==============================================================
+       MARQUEE BAR
+       ============================================================== */
+    .marquee-bar {
+      background: var(--poppy-pink);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 8px 0;
+      position: relative;
+      border-top: 2px solid #000000;
+      border-bottom: 2px solid #000000;
+    }
+    .marquee-track {
+      display: inline-flex;
+      animation: marquee-scroll 20s linear infinite;
+      margin: -15px;
+    }
+    .marquee-track span {
+      font-size: 1.4rem;
+      font-weight: 300;
+      color: var(--poppy-white);
+      letter-spacing: 0.3px;
+      padding-right: 2rem;
+    }
+    .marquee-track span em { font-style: italic; font-weight: 400; }
+    @keyframes marquee-scroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ==============================================================
+       NAVBAR
+       ============================================================== */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 8rem;
+      background: var(--poppy-pink);
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      border-bottom: 2px solid #fbfbfb;
+    }
+    .nav-links { display: flex; gap: 0rem; align-items: center; }
+    .nav-item { position: relative; }
+    .nav-item > a {
+      display: flex;
+      align-items: center;
+      gap: 0rem;
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: var(--poppy-white);
+      letter-spacing: 0.2px;
+      padding: 0.5rem 0.85rem;
+      border-radius: 6px;
+      transition: background var(--transition-fast);
+    }
+    .nav-item > a:hover { background: rgba(255,255,255,0.15); opacity: 1; }
+    .nav-arrow { font-size: 0.6rem; opacity: 0.8; transition: transform 0.2s ease; }
+    .nav-item:hover .nav-arrow { transform: rotate(180deg); }
+    .nav-dropdown {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 200px;
+      background: var(--poppy-white);
+      border-radius: 12px;
+      padding: 0.6rem 0;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+    .nav-dropdown::before {
+      content: '';
+      position: absolute;
+      top: -6px; left: 20px;
+      width: 12px; height: 12px;
+      background: var(--poppy-white);
+      border-radius: 2px;
+      transform: rotate(45deg);
+    }
+    .nav-item::after {
+      content: '';
+      position: absolute;
+      top: 100%; left: 0;
+      width: 100%; height: 10px;
+      background: transparent;
+    }
+    .nav-item:hover .nav-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .nav-dropdown a {
+      display: block;
+      padding: 0.55rem 1.2rem;
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: var(--poppy-black);
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+    .nav-dropdown a:hover {
+      background: var(--poppy-pink-light);
+      color: var(--poppy-dark-bg);
+      opacity: 1;
+      padding-left: 1.5rem;
+    }
+    .nav-dropdown .dropdown-divider {
+      height: 1px;
+      background: rgba(0,0,0,0.06);
+      margin: 0.35rem 1rem;
+    }
+    .nav-item--simple > a {
+      display: flex;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: var(--poppy-white);
+      letter-spacing: 0.3px;
+      padding: 0.5rem 0.85rem;
+      border-radius: 6px;
+      transition: background var(--transition-fast);
+    }
+    .nav-item--simple > a:hover { background: rgba(255,255,255,0.15); opacity: 1; }
+    .nav-logo { position: absolute; left: 50%; transform: translateX(-50%); }
+    .nav-logo-text { height: 140px; width: auto; }
+    .nav-actions { display: flex; gap: 1rem; align-items: center; }
+    .nav-actions a {
+      color: var(--poppy-white);
+      font-size: 0.85rem;
+      font-weight: 300;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .nav-icon {
+      width: 20px; height: 20px;
+      fill: none;
+      stroke: var(--poppy-white);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .nav-flower-icon { display: inline-flex; align-items: center; justify-content: center; }
+
+    /* Hamburger button */
+    .mobile-menu-btn {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 1100;
+    }
+    .mobile-menu-btn span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--poppy-white);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    .mobile-menu-btn.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .mobile-menu-btn.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .mobile-menu-btn.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile drawer */
+    .mobile-nav-drawer {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 1050;
+      pointer-events: none;
+    }
+    .mobile-nav-drawer.open { pointer-events: auto; }
+    .mobile-nav-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .mobile-nav-drawer.open .mobile-nav-overlay { opacity: 1; }
+    .mobile-nav-panel {
+      position: absolute;
+      top: 0; left: 0;
+      width: 80%; max-width: 320px;
+      height: 100%;
+      background: var(--poppy-pink);
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+      overflow-y: auto;
+      padding: 5rem 1.5rem 2rem;
+    }
+    .mobile-nav-drawer.open .mobile-nav-panel { transform: translateX(0); }
+    .mobile-nav-panel .mobile-nav-logo {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .mobile-nav-panel .mobile-nav-logo img { height: 90px; margin: 0 auto; }
+    .mobile-nav-section { margin-bottom: 0.5rem; }
+    .mobile-nav-section-title {
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--poppy-white);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .mobile-nav-section-title .section-arrow {
+      font-size: 0.7rem;
+      transition: transform 0.2s;
+    }
+    .mobile-nav-section.open .section-arrow { transform: rotate(180deg); }
+    .mobile-nav-sub {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    .mobile-nav-section.open .mobile-nav-sub { max-height: 300px; }
+    .mobile-nav-sub a {
+      display: block;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.9);
+    }
+    .mobile-nav-simple a {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--poppy-white);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.3);
+    }
+    .mobile-nav-actions {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 2rem;
+      justify-content: center;
+    }
+    .mobile-nav-actions a { color: var(--poppy-white); font-size: 0.85rem; font-weight: 300; }
+
+    /* ==============================================================
+       HERO
+       ============================================================== */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 60px;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: left center;
+      border-bottom: 1px solid #000000;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      color: var(--poppy-white);
+      padding-top: 4rem;
+      margin-left: 48%;
+    }
+    .hero-subtitle { font-size: 6rem; font-weight: 100; font-style: italic; margin-bottom: 0; }
+    .hero-title {
+      font-size: clamp(3.5rem, 8vw, 6.5rem);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1;
+      margin-top: -2rem;
+      margin-bottom: 0.8rem;
+    }
+    .hero-desc {
+      font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+      font-weight: 300;
+      margin-bottom: 2rem;
+      opacity: 0.95;
+      letter-spacing: 0.3px;
+    }
+    .btn-primary {
+      display: inline-block;
+      padding: 0.8rem 2.5rem;
+      background: rgba(168, 230, 207, 0.85);
+      color: var(--poppy-black);
+      font-size: 0.9rem;
+      font-weight: 400;
+      border-radius: 50px;
+      border: 1.5px solid #000000;
+      letter-spacing: 0.3px;
+      transition: all var(--transition-normal);
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+    .btn-primary:hover {
+      background: rgba(168, 230, 207, 0.55);
+      color: var(--poppy-white);
+      opacity: 1;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+
+    /* ==============================================================
+       CLOUD SECTION
+       ============================================================== */
+    .cloud-section {
+      position: relative;
+      padding: 4rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5rem;
+      min-height: 500px;
+      overflow: hidden;
+    }
+    .cloud-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      z-index: 0;
+    }
+    .cloud-image {
+      position: relative;
+      z-index: 1;
+      flex: 0 0 auto;
+      width: 340px;
+      height: 320px;
+    }
+    .cloud-frame-inner {
+      position: absolute;
+      inset: 0px;
+      background: linear-gradient(135deg, var(--poppy-pink) 0%, #7DD4F0 100%);
+      border-radius: 24px;
+    }
+    .cloud-image img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 20px;
+      transform: rotate(0deg);
+      transition: transform 0.5s ease;
+    }
+    .cloud-image:hover img { transform: scale(1.04) rotate(1deg); }
+    .cloud-text { position: relative; z-index: 1; max-width: 440px; text-align: center; }
+    .cloud-text h2 {
+      font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+      font-weight: 300;
+      color: var(--poppy-white);
+      margin-bottom: 1.5rem;
+      line-height: 1.1;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+    .cloud-text p {
+      font-size: 0.92rem;
+      font-weight: 400;
+      color: var(--poppy-white);
+      line-height: 1.3;
+      margin-bottom: 3rem;
+      opacity: 0.95;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.06);
+    }
+    .btn-pink-solid {
+      display: inline-block;
+      padding: 0.85rem 3rem;
+      background: var(--poppy-pink);
+      color: var(--poppy-black);
+      font-family: var(--font-main);
+      font-size: 0.9rem;
+      font-weight: 400;
+      font-style: italic;
+      border-radius: 50px;
+      border: 1px solid #000000;
+      letter-spacing: 0.3px;
+      transition: all var(--transition-normal);
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(255, 105, 180, 0.35);
+    }
+    .btn-pink-solid:hover {
+      background: rgba(168, 230, 207, 0.55);
+      opacity: 1;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(255, 105, 180, 0.45);
+    }
+
+    /* ==============================================================
+       SPRAY SECTION
+       ============================================================== */
+    .spray-section {
+      position: relative;
+      min-height: 680px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .spray-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+    }
+    .spray-bg-mobile { display: none; }
+    .spray-content {
+      position: relative;
+      z-index: 10;
+      padding: 3rem 2rem 3rem 8rem;
+      max-width: 500px;
+      text-align: center;
+      margin-left: 10%;
+      margin-right: auto;
+    }
+    .spray-content h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 600;
+      color: var(--poppy-white);
+      line-height: 1.15;
+    }
+    .spray-content h2 span { display: block; font-weight: 400; }
+    .spray-content p {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--poppy-white);
+      line-height: 1.7;
+      margin: 1.2rem 0 2rem;
+      opacity: 0.92;
+    }
+    .btn-mint {
+      display: inline-block;
+      padding: 0.75rem 3rem;
+      background: var(--poppy-pink);
+      color: var(--poppy-black);
+      font-family: var(--font-main);
+      font-size: 0.9rem;
+      font-weight: 400;
+      font-style: italic;
+      border-radius: 50px;
+      border: 1.5px solid #000000;
+      letter-spacing: 0.3px;
+      transition: all var(--transition-normal);
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+    }
+    .btn-mint:hover {
+      background: rgba(168, 230, 207, 0.85);
+      opacity: 1;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+
+    /* ==============================================================
+       PRODUCT SHELVES
+       ============================================================== */
+    .product-shelf { padding: 3rem 4rem; }
+    .product-shelf.shelf-mint { background: #A8E6CF; border-bottom: 1px solid #000; }
+    .shelf-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 0.5rem;
+      border-bottom: 1px solid var(--poppy-black);
+      padding-bottom: 0.8rem;
+    }
+    .shelf-header .shelf-label { font-size: 1.5rem; font-weight: 300; }
+    .shelf-header h3 { font-size: 1.5rem; font-weight: 400; line-height: 1.2; font-style: italic; }
+    .shelf-header .shop-all {
+      font-size: 0.85rem;
+      font-weight: 300;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--poppy-black);
+      border-bottom: 1px solid var(--poppy-black);
+      padding-bottom: 2px;
+    }
+    .shelf-header .shop-all:hover { opacity: 0.7; }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .product-card { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .product-card-img {
+      width: 100%;
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+    .product-card-img img {
+      max-height: 240px;
+      width: auto;
+      object-fit: contain;
+      transition: transform 0.4s ease;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.1));
+    }
+    .product-card:hover .product-card-img img { transform: scale(1.08); }
+    .btn-add-cart-pink {
+      display: inline-block;
+      padding: 0.6rem 2.2rem;
+      background: var(--poppy-pink-light);
+      color: var(--poppy-black);
+      font-family: var(--font-main);
+      font-size: 0.78rem;
+      font-weight: 400;
+      border-radius: 50px;
+      border: 1px solid var(--poppy-black);
+      transition: all var(--transition-normal);
+      cursor: pointer;
+      letter-spacing: 0.3px;
+    }
+    .btn-add-cart-pink:hover {
+      background: var(--poppy-pink);
+      color: var(--poppy-white);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(255, 105, 180, 0.3);
+    }
+    .product-shelf.shelf-pink { background: var(--poppy-pink); padding-bottom: 5rem; }
+    .btn-add-cart-mint {
+      display: inline-block;
+      padding: 0.6rem 2.2rem;
+      background: #A8E6CF;
+      color: var(--poppy-black);
+      font-family: var(--font-main);
+      font-size: 0.78rem;
+      font-weight: 400;
+      border-radius: 50px;
+      border: 1px solid var(--poppy-black);
+      transition: all var(--transition-normal);
+      cursor: pointer;
+      letter-spacing: 0.3px;
+    }
+    .btn-add-cart-mint:hover {
+      background: var(--poppy-green);
+      color: var(--poppy-white);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(59, 212, 174, 0.3);
+    }
+    .btn-add-cart {
+      display: inline-block;
+      padding: 0.55rem 1.8rem;
+      background: var(--poppy-black);
+      color: var(--poppy-white);
+      font-family: var(--font-main);
+      font-size: 0.75rem;
+      font-weight: 400;
+      border-radius: 50px;
+      border: 2px solid var(--poppy-black);
+      transition: all var(--transition-normal);
+      cursor: pointer;
+      letter-spacing: 0.3px;
+    }
+    .btn-add-cart:hover {
+      background: var(--poppy-white);
+      color: var(--poppy-black);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .btn-sold-out {
+      display: inline-block;
+      padding: 0.55rem 1.8rem;
+      background: #ccc;
+      color: var(--poppy-white);
+      font-family: var(--font-main);
+      font-size: 0.75rem;
+      font-weight: 400;
+      border-radius: 50px;
+      border: 2px solid #ccc;
+      cursor: not-allowed;
+      letter-spacing: 0.3px;
+    }
+
+    /* ==============================================================
+       MARQUEE BOTTOM
+       ============================================================== */
+    .marquee-bar-bottom {
+      background: var(--poppy-pink);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 10px 0;
+      margin-top: 0;
+      box-shadow: 0 -2rem 0 0 #87CEEB;
+    }
+    .marquee-bar-bottom .marquee-track { animation-direction: reverse; }
+
+    /* ==============================================================
+       COMMUNITY SECTION
+       ============================================================== */
+    .community-section {
+      background: #87CEEB;
+      padding: 4rem 2rem;
+      padding-bottom: 4rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #000000;
+    }
+    .phone-mockup {
+      width: 260px;
+      height: 480px;
+      position: relative;
+      border-radius: 32px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid #000000;
+      background: transparent;
+    }
+    .phone-mockup:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .phone-mockup img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 0px;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .phone-mockup:hover img { transform: scale(1.03); }
+
+    /* ==============================================================
+       FOOTER
+       ============================================================== */
+    .site-footer { padding: 4rem 0 0; }
+    .footer-top {
+      max-width: 1500px;
+      margin: 0 auto;
+      padding: 0 100px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.5fr 2fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .footer-col h4 {
+      font-size: 0.65rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+      color: var(--poppy-black);
+      border-bottom: 1px solid #050505;
+      padding-bottom: 0.5rem;
+      width: 100px;
+    }
+    .footer-col a {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 300;
+      color: var(--poppy-black);
+      margin-bottom: 0.5rem;
+      transition: opacity var(--transition-fast);
+    }
+    .footer-col a:hover { opacity: 0.6; }
+    .footer-col-grid {
+      display: grid;
+      grid-template-columns: auto auto;
+      column-gap: 2.5rem;
+      justify-content: start;
+    }
+    .footer-site-links h4 { width: 90%; }
+    .footer-newsletter h4 {
+      font-size: 1rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      border-bottom: 0px solid #ddd;
+    }
+    .newsletter-form {
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #111;
+      padding-bottom: 6px;
+      max-width: 240px;
+    }
+    .newsletter-form input {
+      border: none;
+      outline: none;
+      font-size: 0.7rem;
+      color: #111;
+      flex: 1;
+      background: transparent;
+      font-family: inherit;
+      letter-spacing: 0.06em;
+    }
+    .newsletter-form input::placeholder { color: #111; font-size: 0.7rem; letter-spacing: 0.06em; }
+    .newsletter-form button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #111;
+      font-family: inherit;
+      padding-left: 10px;
+    }
+    .newsletter-form button:hover { background: var(--poppy-white); color: var(--poppy-black); }
+    .footer-bottom {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem 100px;
+      background: #FFA4E3;
+      position: relative;
+      margin: 0;
+      border-top: 1px solid #000000;
+    }
+    .footer-logo { height: 140px; width: auto; margin: -45px 0 -35px 0; }
+    .footer-copyright {
+      font-size: 0.62rem;
+      font-weight: 400;
+      color: #000000;
+      opacity: 0.85;
+      margin-top: 0.05rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .footer-bottom-icon {
+      position: absolute;
+      right: 60px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--poppy-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .footer-bottom-icon svg { width: 16px; height: 16px; fill: var(--poppy-green); }
+
+    /* ==============================================================
+       FADE-IN ANIMATIONS
+       ============================================================== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ==============================================================
+       TABLET (max-width: 1024px)
+       ============================================================== */
+    @media (max-width: 1024px) {
+      .cloud-section { flex-direction: column; text-align: center; gap: 2rem; padding: 3rem 2rem; }
+      .cloud-image { width: 300px; height: 280px; }
+      .cloud-text { max-width: 500px; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-top { grid-template-columns: repeat(2, 1fr); }
+      .hero-content { margin-left: 10%; }
+      .spray-content { padding-right: 2rem; }
+      .community-section { gap: 1.2rem; }
+      .phone-mockup { width: 180px; }
+    }
+
+    /* ==============================================================
+       MOBILE (max-width: 768px) — REDESIGN COMPLETO
+       ============================================================== */
+    @media (max-width: 768px) {
+
+      /* — Navbar — */
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: flex; }
+      .mobile-nav-drawer { display: block; }
+      .navbar {
+        padding: 0 1.2rem;
+        height: 64px;
+        position: fixed;
+        top: 0;
+      }
+      .nav-logo {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .nav-logo-text { height: 80px; }
+      .nav-actions { gap: 0.6rem; }
+      .nav-actions a span { display: none; }
+
+      /* — Hero — */
+      .hero {
+        min-height: 100svh;
+        padding: 0;
+        align-items: flex-end;
+      }
+      .hero-bg {
+        object-position: center center;
+      }
+      /* Gradiente suave para legibilidade do texto */
+      .hero::after {
+        content: '';
+        position: absolute;
+        bottom: 0; left: 0; right: 0;
+        height: 55%;
+        background: linear-gradient(to top, rgba(255,164,227,0.75) 0%, transparent 100%);
+        z-index: 5;
+      }
+      .hero-content {
+        margin-left: 0;
+        padding: 0 1.5rem 3rem;
+        padding-top: 0;
+        width: 100%;
+        text-align: center;
+        z-index: 10;
+      }
+      .hero-subtitle {
+        font-size: 2.8rem;
+        font-weight: 200;
+        margin-bottom: 0;
+      }
+      .hero-title {
+        font-size: clamp(3rem, 14vw, 4.5rem);
+        margin-top: -0.8rem;
+        margin-bottom: 0.6rem;
+      }
+      .hero-desc {
+        font-size: 0.95rem;
+        margin-bottom: 1.5rem;
+      }
+      .btn-primary {
+        padding: 0.75rem 2.2rem;
+        font-size: 0.88rem;
+      }
+
+      /* — Cloud section — */
+      .cloud-section {
+        flex-direction: column;
+        padding: 3rem 1.5rem;
+        gap: 2rem;
+        min-height: auto;
+      }
+      .cloud-bg { object-position: center center; }
+      .cloud-image {
+        width: 280px;
+        height: 260px;
+        border-radius: 20px;
+      }
+      .cloud-frame-inner { border-radius: 20px; }
+      .cloud-text { max-width: 100%; padding: 0 0.5rem; }
+      .cloud-text h2 { font-size: 2.2rem; margin-bottom: 1rem; }
+      .cloud-text p { font-size: 0.9rem; margin-bottom: 2rem; }
+
+      /* — Spray section — */
+      .spray-bg { display: none; }
+      .spray-bg-mobile {
+        display: block;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top center;
+      }
+      .spray-section {
+        min-height: 100svh;
+        align-items: flex-end;
+      }
+      .spray-content {
+        margin-left: 0;
+        padding: 2rem 1.5rem 3rem;
+        text-align: center;
+        max-width: 100%;
+        width: 100%;
+        background: linear-gradient(to top, rgba(255,164,227,0.88) 60%, transparent 100%);
+      }
+      .spray-content h2 {
+        font-size: 2.2rem;
+        color: var(--poppy-white);
+      }
+      .spray-content p { color: var(--poppy-white); font-size: 0.92rem; }
+
+      /* — Product shelves — */
+      .product-shelf { padding: 2rem 1rem; }
+      .shelf-header { padding-bottom: 0.6rem; }
+      .shelf-header .shelf-label { font-size: 1.1rem; }
+      .shelf-header h3 { font-size: 1.2rem; }
+      .shelf-header .shop-all { font-size: 0.75rem; }
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+        margin-top: 1rem;
+      }
+      .product-card-img { padding: 0.75rem; margin-bottom: 0.75rem; }
+      .product-card-img img { max-height: 160px; }
+      .btn-add-cart-pink,
+      .btn-add-cart-mint {
+        padding: 0.55rem 1.4rem;
+        font-size: 0.72rem;
+      }
+
+      /* — Marquee bottom — */
+      .marquee-bar-bottom { box-shadow: 0 -1.5rem 0 0 #87CEEB; }
+      .marquee-track span { font-size: 1.1rem; }
+
+      /* — Community section — */
+      .community-section {
+        padding: 2.5rem 1.2rem 3rem;
+        gap: 0.8rem;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        justify-items: center;
+      }
+      .phone-mockup {
+        width: 100%;
+        max-width: 160px;
+        height: auto;
+        aspect-ratio: 9/16;
+        border-radius: 20px;
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+      }
+      .phone-mockup:hover { transform: translateY(-6px); }
+
+      /* — Footer — */
+      .site-footer { padding: 2rem 0 0; }
+      .footer-top {
+        padding: 0 1.2rem;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+      .footer-newsletter {
+        grid-column: 1 / -1;
+        border-top: 1px solid rgba(0,0,0,0.1);
+        padding-top: 1.2rem;
+      }
+      .footer-newsletter h4 { font-size: 1.1rem; }
+      .newsletter-form { max-width: 100%; }
+      .footer-site-links {
+        grid-column: 1 / -1;
+        border-top: 1px solid rgba(0,0,0,0.1);
+        padding-top: 1.2rem;
+      }
+      .footer-col-grid {
+        grid-template-columns: 1fr 1fr;
+        column-gap: 1rem;
+      }
+      .footer-bottom {
+        padding: 1rem 1.2rem;
+        padding-bottom: 1.5rem;
+      }
+      .footer-logo { height: 100px; margin: -30px 0 -20px 0; }
+      .footer-copyright { font-size: 0.58rem; }
+      .footer-bottom-icon {
+        right: 1.2rem;
+        width: 32px; height: 32px;
+      }
+    }
+
+    /* ==============================================================
+       MOBILE PEQUENO (max-width: 480px)
+       ============================================================== */
+    @media (max-width: 480px) {
+      .navbar { height: 60px; }
+      .nav-logo-text { height: 70px; }
+
+      .hero-subtitle { font-size: 2.2rem; }
+      .hero-title { font-size: clamp(2.6rem, 13vw, 3.5rem); }
+
+      .cloud-image { width: 240px; height: 220px; }
+      .cloud-text h2 { font-size: 1.9rem; }
+
+      .spray-content h2 { font-size: 1.9rem; }
+
+      .product-card-img img { max-height: 130px; }
+      .btn-add-cart-pink,
+      .btn-add-cart-mint {
+        padding: 0.5rem 1rem;
+        font-size: 0.68rem;
+      }
+
+      .phone-mockup { max-width: 140px; border-radius: 16px; }
+
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-newsletter { grid-column: 1; }
+      .footer-site-links { grid-column: 1; }
+      .footer-col-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ==============================================================
+       MOBILE MUITO PEQUENO (max-width: 360px)
+       ============================================================== */
+    @media (max-width: 360px) {
+      .hero-subtitle { font-size: 1.9rem; }
+      .hero-title { font-size: 2.4rem; }
+      .cloud-image { width: 200px; height: 185px; }
+      .product-card-img img { max-height: 110px; }
+      .phone-mockup { max-width: 120px; border-radius: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================================================================
+       NAVEGAÇÃO PRINCIPAL
+       ================================================================ -->
+  <nav class="navbar" role="navigation" aria-label="Navegação principal">
+    <div class="nav-links">
+      <div class="nav-item">
+        <a href="#shop">Shop <span class="nav-arrow">▾</span></a>
+        <div class="nav-dropdown" role="menu">
+          <a href="#" role="menuitem">01</a>
+          <a href="#" role="menuitem">02</a>
+          <a href="#" role="menuitem">03</a>
+          <div class="dropdown-divider"></div>
+          <a href="#" role="menuitem">Kits &amp; Combos</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#about">About <span class="nav-arrow">▾</span></a>
+        <div class="nav-dropdown" role="menu">
+          <a href="#" role="menuitem">Who We Are</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <a href="#how-to">How to Poppy <span class="nav-arrow">▾</span></a>
+        <div class="nav-dropdown" role="menu">
+          <a href="#" role="menuitem">Your Routine</a>
+          <a href="#" role="menuitem">Skin Conditions</a>
+          <a href="#" role="menuitem">Ingredients</a>
+          <a href="#" role="menuitem">The Acne Guide</a>
+          <a href="#" role="menuitem">Skincare Myths</a>
+          <a href="#" role="menuitem">Products</a>
+        </div>
+      </div>
+      <div class="nav-item nav-item--simple">
+        <a href="#community">Community</a>
+      </div>
+    </div>
+
+    <!-- Hambúrguer mobile -->
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <!-- Logo -->
+    <a href="#" class="nav-logo" aria-label="Poppy - Página inicial">
+      <img class="nav-logo-text" src="https://i.ibb.co/C5T8tcv9/logo-mi-removebg-preview.png" alt="Poppy" loading="eager">
+    </a>
+
+    <!-- Ações desktop -->
+    <div class="nav-actions">
+      <a href="#search" aria-label="Buscar">
+        <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </a>
+      <a href="#account" aria-label="Conta">Account</a>
+      <a href="#cart" aria-label="Carrinho">
+        <div class="nav-flower-icon">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="28" height="28">
+            <path d="M50 5 C57 5 62 12 65 18 C70 14 78 13 83 18 C88 23 87 31 83 36 C89 39 94 45 94 50 C94 55 89 61 83 64 C87 69 88 77 83 82 C78 87 70 86 65 82 C62 88 57 95 50 95 C43 95 38 88 35 82 C30 86 22 87 17 82 C12 77 13 69 17 64 C11 61 6 55 6 50 C6 45 11 39 17 36 C13 31 12 23 17 18 C22 13 30 14 35 18 C38 12 43 5 50 5Z" fill="white"/>
+            <text x="50" y="60" text-anchor="middle" font-size="38" fill="var(--poppy-pink)" font-weight="400">0</text>
+          </svg>
+        </div>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Drawer mobile -->
+  <div class="mobile-nav-drawer" id="mobileNavDrawer" role="dialog" aria-modal="true" aria-label="Menu de navegação">
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+    <div class="mobile-nav-panel">
+      <div class="mobile-nav-logo">
+        <img src="https://i.ibb.co/C5T8tcv9/logo-mi-removebg-preview.png" alt="Poppy" loading="lazy">
+      </div>
+
+      <!-- Shop -->
+      <div class="mobile-nav-section" id="mobileShop">
+        <div class="mobile-nav-section-title" data-target="mobileShop">
+          Shop <span class="section-arrow">▾</span>
+        </div>
+        <div class="mobile-nav-sub">
+          <a href="#">01</a>
+          <a href="#">02</a>
+          <a href="#">03</a>
+          <a href="#">Kits &amp; Combos</a>
+        </div>
+      </div>
+
+      <!-- About -->
+      <div class="mobile-nav-section" id="mobileAbout">
+        <div class="mobile-nav-section-title" data-target="mobileAbout">
+          About <span class="section-arrow">▾</span>
+        </div>
+        <div class="mobile-nav-sub">
+          <a href="#">Who We Are</a>
+        </div>
+      </div>
+
+      <!-- How to Poppy -->
+      <div class="mobile-nav-section" id="mobileHowTo">
+        <div class="mobile-nav-section-title" data-target="mobileHowTo">
+          How to Poppy <span class="section-arrow">▾</span>
+        </div>
+        <div class="mobile-nav-sub">
+          <a href="#">Your Routine</a>
+          <a href="#">Skin Conditions</a>
+          <a href="#">Ingredients</a>
+          <a href="#">The Acne Guide</a>
+          <a href="#">Skincare Myths</a>
+          <a href="#">Products</a>
+        </div>
+      </div>
+
+      <!-- Community -->
+      <div class="mobile-nav-simple">
+        <a href="#community">Community</a>
+      </div>
+
+      <!-- Ações -->
+      <div class="mobile-nav-actions">
+        <a href="#search">
+          <svg width="20" height="20" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </a>
+        <a href="#account">Account</a>
+        <a href="#cart">Cart</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       MARQUEE SUPERIOR
+       ================================================================ -->
+  <div class="marquee-bar" role="marquee" aria-label="Faixa decorativa">
+    <div class="marquee-track">
+      <span>Fresh on Autopilot &bull; <em>self-care</em> &bull; Fresh on Autopilot &bull; <em>self-care</em> &bull; Fresh on Autopilot &bull; <em>self-care</em> &bull; Fresh on Autopilot &bull; <em>self-care</em> &bull; Fresh on Autopilot &bull; <em>self-care</em> &bull; Fresh on Autopilot &bull; <em>self-care</em> &bull; </span>
+      <span>Fresh on Autopilot &bull; <em>self-care</em> &bull; Fresh on Autopilot &bull; <em>self-care</em> &bull; Fresh on Autopilot &bull; <em>self-care</em> &bull; Fresh on Autopilot &bull; <em>self-care</em> &bull; Fresh on Autopilot &bull; <em>self-care</em> &bull; Fresh on Autopilot &bull; <em>self-care</em> &bull; </span>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       HERO
+       ================================================================ -->
+  <section class="hero" id="hero" aria-label="Banner principal">
+    <img
+      class="hero-bg"
+      src="https://i.ibb.co/rRv1CSYQ/02-Desktop.jpg"
+      alt="Mãos segurando o produto Poppy com céu azul ao fundo"
+      loading="eager"
+      width="2880"
+      height="1790"
+    >
+    <div class="hero-content fade-up">
+      <p class="hero-subtitle">Fresh on</p>
+      <h1 class="hero-title">Autopilot</h1>
+      <p class="hero-desc">Your best friend when it comes to self-care</p>
+      <a href="#shop" class="btn-primary" style="display:block;width:fit-content;margin:0 auto;">Get Fresh</a>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       CLOUD-WALKING
+       ================================================================ -->
+  <section class="cloud-section" id="about" aria-label="Cloud-walking - Destaque de produto">
+    <img
+      class="cloud-bg"
+      src="https://i.ibb.co/fYZVh7Nb/Sky-Desktop1x-mi.png"
+      alt=""
+      loading="lazy"
+      aria-hidden="true"
+      width="2218"
+      height="4288"
+    >
+    <div class="cloud-image fade-up">
+      <div class="cloud-frame-inner"></div>
+      <img
+        src="https://i.ibb.co/99ft6kCx/Tampons-Assorted1x-mi.png"
+        alt="Produto Poppy — tampões orgânicos"
+        loading="lazy"
+        width="712"
+        height="313"
+      >
+    </div>
+    <div class="cloud-text fade-up">
+      <h2>Cloud-walking</h2>
+      <p>This is a run down on the reasons why it would be in their best interest to acquire the product we are offering above. It would be a shame if for some reason something happens to them if they don&#39;t buy it</p>
+      <a href="#shop" class="btn-pink-solid">Shop now</a>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       INTIMATE & BODY SPRAY
+       ================================================================ -->
+  <section class="spray-section" aria-label="Intimate and Body Spray">
+    <img
+      class="spray-bg"
+      src="https://i.ibb.co/vx6Hxj8y/intimate-spray-mi2.png"
+      alt="Modelo com spray Poppy Watermelon Sugar"
+      loading="lazy"
+      width="2000"
+      height="814"
+    >
+    <img
+      class="spray-bg-mobile"
+      src="https://i.ibb.co/vx6Hxj8y/intimate-spray-mi2.png"
+      alt="Modelo com spray Poppy Watermelon Sugar"
+      loading="lazy"
+      width="800"
+      height="1200"
+    >
+    <div class="spray-content fade-up">
+      <h2>
+        Intimate &amp; Body
+        <span>Spray</span>
+      </h2>
+      <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna</p>
+      <a href="#shop" class="btn-mint">Shop now</a>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       SWEET BLOSSOM
+       ================================================================ -->
+  <section class="product-shelf shelf-mint" id="shop" aria-label="Sweet Blossom">
+    <div class="shelf-header">
+      <div>
+        <span class="shelf-label">Shop for</span>
+        <h3>Sweet Blossom</h3>
+      </div>
+      <a href="#" class="shop-all">SHOP ALL</a>
+    </div>
+    <div class="product-grid">
+      <div class="product-card fade-up">
+        <div class="product-card-img">
+          <img src="https://i.ibb.co/VWpfMJsX/Kit.png" alt="Kit Sweet Blossom" loading="lazy">
+        </div>
+        <button class="btn-add-cart-pink">Add to Cart</button>
+      </div>
+      <div class="product-card fade-up">
+        <div class="product-card-img">
+          <img src="https://i.ibb.co/353vVXj7/Intimate-Wash.png" alt="Intimate Wash Sweet Blossom" loading="lazy">
+        </div>
+        <button class="btn-add-cart-pink">Add to Cart</button>
+      </div>
+      <div class="product-card fade-up">
+        <div class="product-card-img">
+          <img src="https://i.ibb.co/vvmgRSM4/Body-Mist.pngg" alt="Body Mist Sweet Blossom" loading="lazy">
+        </div>
+        <button class="btn-add-cart-pink">Add to Cart</button>
+      </div>
+      <div class="product-card fade-up">
+        <div class="product-card-img">
+          <img src="https://i.ibb.co/5WzjN2wH/Spray.png" alt="Spray Sweet Blossom" loading="lazy">
+        </div>
+        <button class="btn-add-cart-pink">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       WATERMELON SUGAR
+       ================================================================ -->
+  <section class="product-shelf shelf-pink" aria-label="Watermelon Sugar">
+    <div class="shelf-header">
+      <div>
+        <span class="shelf-label">Shop for</span>
+        <h3>Watermelon Sugar</h3>
+      </div>
+      <a href="#" class="shop-all">SHOP ALL</a>
+    </div>
+    <div class="product-grid">
+      <div class="product-card fade-up">
+        <div class="product-card-img">
+          <img src="https://i.ibb.co/s9BZK0Jk/Body-Mist.png" alt="Body Mist Watermelon Sugar" loading="lazy" width="293" height="293">
+        </div>
+        <button class="btn-add-cart-mint">Add to Cart</button>
+      </div>
+      <div class="product-card fade-up">
+        <div class="product-card-img">
+          <img src="https://i.ibb.co/Q3d7ddHh/Balance-Wipes-40un.png" alt="Balance Wipes Watermelon Sugar" loading="lazy" width="293" height="293">
+        </div>
+        <button class="btn-add-cart-mint">Add to Cart</button>
+      </div>
+      <div class="product-card fade-up">
+        <div class="product-card-img">
+          <img src="https://i.ibb.co/LdKzk66F/Liquid-Feminine-Wash.png" alt="Liquid Feminine Wash Watermelon Sugar" loading="lazy" width="293" height="293">
+        </div>
+        <button class="btn-add-cart-mint">Add to Cart</button>
+      </div>
+      <div class="product-card fade-up">
+        <div class="product-card-img">
+          <img src="https://i.ibb.co/N6LCSDpf/Kit.png" alt="Kit Watermelon Sugar" loading="lazy" width="302" height="302">
+        </div>
+        <button class="btn-add-cart-mint">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       MARQUEE INFERIOR
+       ================================================================ -->
+  <div class="marquee-bar marquee-bar-bottom" role="marquee" aria-label="Faixa decorativa">
+    <div class="marquee-track">
+      <span>Digital Footprint &bull; <em>online</em> &bull; Digital Footprint &bull; <em>online</em> &bull; Digital Footprint &bull; <em>online</em> &bull; Digital Footprint &bull; <em>online</em> &bull; Digital Footprint &bull; <em>online</em> &bull; Digital Footprint &bull; <em>online</em> &bull; Digital Footprint &bull; <em>online</em> &bull; Digital Footprint &bull; <em>online</em> &bull; </span>
+      <span>Digital Footprint &bull; <em>online</em> &bull; Digital Footprint &bull; <em>online</em> &bull; Digital Footprint &bull; <em>online</em> &bull; Digital Footprint &bull; <em>online</em> &bull; Digital Footprint &bull; <em>online</em> &bull; Digital Footprint &bull; <em>online</em> &bull; Digital Footprint &bull; <em>online</em> &bull; Digital Footprint &bull; <em>online</em> &bull; </span>
+    </div>
+  </div>
+
+  <!-- ================================================================
+       COMUNIDADE
+       ================================================================ -->
+  <section class="community-section" id="community" aria-label="Comunidade">
+    <div class="phone-mockup fade-up">
+      <img src="https://i.ibb.co/zVYFHDtY/Influencer-02-1.jpg" alt="Unboxing Poppy" loading="lazy" width="301" height="590">
+    </div>
+    <div class="phone-mockup fade-up">
+      <img src="https://i.ibb.co/4w98VX9t/Influencer-01-1.jpg" alt="Live Poppy com comentários" loading="lazy" width="333" height="597">
+    </div>
+    <div class="phone-mockup fade-up">
+      <img src="https://i.ibb.co/zVYFHDtY/Influencer-02-1.jpg" alt="Comunidade Poppy" loading="lazy" width="301" height="590">
+    </div>
+    <div class="phone-mockup fade-up">
+      <img src="https://i.ibb.co/4w98VX9t/Influencer-01-1.jpg" alt="Engajamento Poppy" loading="lazy" width="333" height="597">
+    </div>
+  </section>
+
+  <!-- ================================================================
+       FOOTER
+       ================================================================ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-top">
+      <div class="footer-col">
+        <h4>ORDER HELP</h4>
+        <a href="#account">Account</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact Us</a>
+        <a href="#refund">Refund Policy</a>
+      </div>
+      <div class="footer-col">
+        <h4>JOIN US</h4>
+        <a href="#careers">Careers</a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">Youtube</a>
+      </div>
+      <div class="footer-col footer-newsletter">
+        <h4>JOIN TO<br>STAY IN THE<br>LOOP</h4>
+        <form class="newsletter-form" aria-label="Newsletter">
+          <input type="email" placeholder="Email" aria-label="Seu email" required>
+          <button type="submit">JOIN</button>
+        </form>
+      </div>
+      <div class="footer-col footer-site-links">
+        <h4>SITE</h4>
+        <div class="footer-col-grid">
+          <div>
+            <a href="#accessibility">Accessibility</a>
+            <a href="#privacy">Privacy Policy</a>
+            <a href="#coppa">COPPA</a>
+            <a href="#terms">Terms &amp; Conditions</a>
+            <a href="#tos">Terms of Service</a>
+          </div>
+          <div>
+            <a href="#contest">Community Charms Contest Rules</a>
+            <a href="#ambassadors">Ambassadors Terms &amp; Conditions</a>
+            <a href="#giveaway">Poppy Giveaway Terms &amp; Conditions</a>
+            <a href="#au-notice">AU Collection Notice</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <img class="footer-logo" src="https://i.ibb.co/C5T8tcv9/logo-mi-removebg-preview.png" alt="Poppy" loading="lazy">
+      <span class="footer-copyright">&copy;POPPY 2026</span>
+      <div class="footer-bottom-icon" aria-label="Chat">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 15C21 15.5304 20.7893 16.0391 20.4142 16.4142C20.0391 16.7893 19.5304 17 19 17H7L3 21V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V15Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================================================================
+       JAVASCRIPT
+       ================================================================ -->
+  <script>
+    /* — Fade-in ao rolar — */
+    document.addEventListener('DOMContentLoaded', () => {
+      const fadeElements = document.querySelectorAll('.fade-up');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => entry.target.classList.add('visible'), i * 80);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+      fadeElements.forEach(el => observer.observe(el));
+
+      /* Hero imediato */
+      const heroContent = document.querySelector('.hero-content');
+      if (heroContent) setTimeout(() => heroContent.classList.add('visible'), 200);
+
+      /* — Menu mobile — */
+      const btn       = document.getElementById('mobileMenuBtn');
+      const drawer    = document.getElementById('mobileNavDrawer');
+      const overlay   = document.getElementById('mobileNavOverlay');
+
+      function openMenu() {
+        btn.classList.add('active');
+        drawer.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeMenu() {
+        btn.classList.remove('active');
+        drawer.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      btn.addEventListener('click', () => {
+        drawer.classList.contains('open') ? closeMenu() : openMenu();
+      });
+      overlay.addEventListener('click', closeMenu);
+
+      /* Accordion do drawer */
+      document.querySelectorAll('.mobile-nav-section-title').forEach(title => {
+        title.addEventListener('click', () => {
+          const section = title.closest('.mobile-nav-section');
+          const isOpen  = section.classList.contains('open');
+          document.querySelectorAll('.mobile-nav-section.open')
+            .forEach(s => s.classList.remove('open'));
+          if (!isOpen) section.classList.add('open');
+        });
+      });
+
+      /* Fechar drawer ao clicar em links internos */
+      drawer.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', closeMenu);
+      });
+
+      /* — Newsletter — */
+      const form = document.querySelector('.newsletter-form');
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const input = e.target.querySelector('input');
+          if (input.value) { alert('Obrigado por se inscrever! 🌸'); input.value = ''; }
+        });
+      }
+
+      /* — Navbar fixa no topo apenas em mobile — */
+      function adjustBodyPadding() {
+        const navbar = document.querySelector('.navbar');
+        if (!navbar) return;
+        if (window.innerWidth <= 768) {
+          document.body.style.paddingTop = navbar.offsetHeight + 'px';
+          /* corrigir o marquee que fica logo após o navbar fixo */
+          const marquee = document.querySelector('.marquee-bar');
+          if (marquee) marquee.style.marginTop = '0';
+        } else {
+          document.body.style.paddingTop = '0';
+          navbar.style.position = 'absolute';
+        }
+      }
+      adjustBodyPadding();
+      window.addEventListener('resize', adjustBodyPadding);
+    });
+  </script>
+</body>
+</html>
